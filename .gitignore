@@ -1,0 +1,14 @@
+# Java generated files
+*.class
+build/
+bin/
+target/
+*.log
+
+# Eclipse workspace
+.metadata/
+
+# Temporary files
+.DS_Store
+Thumbs.db
+.settings/
