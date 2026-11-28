@@ -1,12 +1,11 @@
-
 package ma.rentflow.service;
 
 import java.sql.SQLException;
 
-import ma.rentflow.dao.UtilisateurDAO;
-import ma.rentflow.dao.UtilisateurDAOImpl;
 import ma.rentflow.dao.ClientDAO;
 import ma.rentflow.dao.ClientDAOImpl;
+import ma.rentflow.dao.UtilisateurDAO;
+import ma.rentflow.dao.UtilisateurDAOImpl;
 import ma.rentflow.modele.Role;
 
 public class DashboardService {
@@ -15,8 +14,13 @@ public class DashboardService {
     private final UtilisateurDAO utilisateurDAO;
 
     public DashboardService() {
-        this.clientDAO = new ClientDAOImpl();
-        this.utilisateurDAO = new UtilisateurDAOImpl();
+        this(new ClientDAOImpl(), new UtilisateurDAOImpl());
+    }
+
+    public DashboardService(ClientDAO clientDAO,
+                            UtilisateurDAO utilisateurDAO) {
+        this.clientDAO = clientDAO;
+        this.utilisateurDAO = utilisateurDAO;
     }
 
     public int obtenirNombreClients() throws SQLException {
