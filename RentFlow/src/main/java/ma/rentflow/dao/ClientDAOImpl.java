@@ -1,4 +1,3 @@
-
 package ma.rentflow.dao;
 
 import java.sql.Connection;
@@ -19,7 +18,7 @@ public class ClientDAOImpl implements ClientDAO {
 
         List<Client> clients = new ArrayList<>();
 
-        String sql = "SELECT * FROM client ORDER BY id DESC";
+        String sql = "SELECT * FROM clients ORDER BY id DESC";
 
         try (Connection cn = ConnexionBD.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql);
@@ -36,10 +35,18 @@ public class ClientDAOImpl implements ClientDAO {
     @Override
     public Client trouverParId(long id) throws SQLException {
 
-        String sql = "SELECT * FROM client WHERE id = ?";
+        try (Connection cn = ConnexionBD.getConnection()) {
+            return trouverParId(cn, id);
+        }
+    }
 
-        try (Connection cn = ConnexionBD.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
+    @Override
+    public Client trouverParId(Connection cn, long id)
+            throws SQLException {
+
+        String sql = "SELECT * FROM clients WHERE id = ?";
+
+        try (PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setLong(1, id);
 
@@ -54,13 +61,20 @@ public class ClientDAOImpl implements ClientDAO {
     }
 
     @Override
-    public Client trouverParEmail(String email)
+    public Client trouverParEmail(String email) throws SQLException {
+
+        try (Connection cn = ConnexionBD.getConnection()) {
+            return trouverParEmail(cn, email);
+        }
+    }
+
+    @Override
+    public Client trouverParEmail(Connection cn, String email)
             throws SQLException {
 
-        String sql = "SELECT * FROM client WHERE email = ?";
+        String sql = "SELECT * FROM clients WHERE email = ?";
 
-        try (Connection cn = ConnexionBD.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
+        try (PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(1, email);
 
@@ -80,14 +94,14 @@ public class ClientDAOImpl implements ClientDAO {
 
         List<Client> clients = new ArrayList<>();
 
-        String sql = "SELECT * FROM client "
+        String sql = "SELECT * FROM clients "
                 + "WHERE nom LIKE ? OR prenom LIKE ? "
                 + "OR email LIKE ? ORDER BY id DESC";
 
         try (Connection cn = ConnexionBD.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
 
-            String recherche = "%" + motCle.trim() + "%";
+            String recherche = "%" + echapperLike(motCle.trim()) + "%";
 
             ps.setString(1, recherche);
             ps.setString(2, recherche);
@@ -104,22 +118,27 @@ public class ClientDAOImpl implements ClientDAO {
     }
 
     @Override
-    public boolean ajouter(Client client)
+    public boolean ajouter(Client client) throws SQLException {
+
+        try (Connection cn = ConnexionBD.getConnection()) {
+            return ajouter(cn, client);
+        }
+    }
+
+    @Override
+    public boolean ajouter(Connection cn, Client client)
             throws SQLException {
 
-        String sql = "INSERT INTO client "
+        String sql = "INSERT INTO clients "
                 + "(nom, prenom, email, telephone, adresse) "
                 + "VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection cn = ConnexionBD.getConnection();
-             PreparedStatement ps = cn.prepareStatement(
-                     sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement ps = cn.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
 
             remplirStatement(ps, client);
 
-            int resultat = ps.executeUpdate();
-
-            if (resultat > 0) {
+            if (ps.executeUpdate() > 0) {
                 try (ResultSet rs = ps.getGeneratedKeys()) {
                     if (rs.next()) {
                         client.setId(rs.getLong(1));
@@ -133,15 +152,22 @@ public class ClientDAOImpl implements ClientDAO {
     }
 
     @Override
-    public boolean modifier(Client client)
+    public boolean modifier(Client client) throws SQLException {
+
+        try (Connection cn = ConnexionBD.getConnection()) {
+            return modifier(cn, client);
+        }
+    }
+
+    @Override
+    public boolean modifier(Connection cn, Client client)
             throws SQLException {
 
-        String sql = "UPDATE client SET "
+        String sql = "UPDATE clients SET "
                 + "nom = ?, prenom = ?, email = ?, "
                 + "telephone = ?, adresse = ? WHERE id = ?";
 
-        try (Connection cn = ConnexionBD.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
+        try (PreparedStatement ps = cn.prepareStatement(sql)) {
 
             remplirStatement(ps, client);
             ps.setLong(6, client.getId());
@@ -151,18 +177,46 @@ public class ClientDAOImpl implements ClientDAO {
     }
 
     @Override
-    public boolean supprimer(long id)
+    public boolean supprimer(long id) throws SQLException {
+
+        try (Connection cn = ConnexionBD.getConnection()) {
+            return supprimer(cn, id);
+        }
+    }
+
+    @Override
+    public boolean supprimer(Connection cn, long id)
             throws SQLException {
 
-        String sql = "DELETE FROM client WHERE id = ?";
+        String sql = "DELETE FROM clients WHERE id = ?";
 
-        try (Connection cn = ConnexionBD.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
+        try (PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setLong(1, id);
 
             return ps.executeUpdate() > 0;
         }
+    }
+
+    @Override
+    public int compterClients() throws SQLException {
+
+        String sql = "SELECT COUNT(*) FROM clients";
+
+        try (Connection cn = ConnexionBD.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            return rs.next() ? rs.getInt(1) : 0;
+        }
+    }
+
+    // Les caractères % et _ saisis sont cherchés tels quels
+    private String echapperLike(String texte) {
+
+        return texte.replace("\\", "\\\\")
+                    .replace("%", "\\%")
+                    .replace("_", "\\_");
     }
 
     private Client convertirClient(ResultSet rs)
@@ -176,14 +230,12 @@ public class ClientDAOImpl implements ClientDAO {
         c.setEmail(rs.getString("email"));
         c.setTelephone(rs.getString("telephone"));
         c.setAdresse(rs.getString("adresse"));
-        c.setDateInscription(
-                rs.getTimestamp("date_inscription"));
+        c.setDateInscription(rs.getTimestamp("date_inscription"));
 
         return c;
     }
 
-    private void remplirStatement(
-            PreparedStatement ps, Client c)
+    private void remplirStatement(PreparedStatement ps, Client c)
             throws SQLException {
 
         ps.setString(1, c.getNom());
@@ -191,27 +243,5 @@ public class ClientDAOImpl implements ClientDAO {
         ps.setString(3, c.getEmail());
         ps.setString(4, c.getTelephone());
         ps.setString(5, c.getAdresse());
-    }
-    @Override
-    public int compterClients() throws SQLException {
-
-        String sql = "SELECT COUNT(*) FROM client";
-
-        try (
-            java.sql.Connection connection =
-                ma.rentflow.configuration.ConnexionBD.getConnection();
-
-            java.sql.PreparedStatement statement =
-                connection.prepareStatement(sql);
-
-            java.sql.ResultSet result = statement.executeQuery()
-        ) {
-
-            if (result.next()) {
-                return result.getInt(1);
-            }
-
-            return 0;
-        }
     }
 }
