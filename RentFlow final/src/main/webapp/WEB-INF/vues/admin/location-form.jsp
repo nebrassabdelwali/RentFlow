@@ -1,0 +1,9 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %><%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<jsp:include page="/WEB-INF/vues/fragments/header.jsp"/><jsp:include page="/WEB-INF/vues/fragments/messages.jsp"/>
+<main class="container"><h1>Créer / modifier une location</h1><form class="card form-grid" method="post" action="${location.id > 0 ? pageContext.request.contextPath.concat('/app/location-modifier') : pageContext.request.contextPath.concat('/app/location-ajouter')}">
+<c:if test="${location.id > 0}"><input type="hidden" name="id" value="${location.id}"></c:if><input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+<label>Client<select name="clientId" required><option value="">Choisir</option><c:forEach var="c" items="${clients}"><option value="${c.id}" ${c.id == location.clientId ? 'selected' : ''}><c:out value="${c.prenom}"/> <c:out value="${c.nom}"/></option></c:forEach></select></label>
+<label>Véhicule<select name="vehiculeId" required><option value="">Choisir</option><c:forEach var="v" items="${vehicules}"><option value="${v.id}" ${v.id == location.vehiculeId ? 'selected' : ''}><c:out value="${v.marque}"/> <c:out value="${v.modele}"/></option></c:forEach></select></label>
+<label>Date début<input type="date" name="dateDebut" required value="<c:out value='${location.dateDebut}'/>"></label><label>Date fin<input type="date" name="dateFin" required value="<c:out value='${location.dateFin}'/>"></label>
+<label>Statut<select name="statut"><c:forEach var="s" items="${statutsLocation}"><option value="${s.code}" ${s == location.statut ? 'selected' : ''}><c:out value="${s.libelle}"/></option></c:forEach></select></label>
+<div class="actions"><button type="submit">Enregistrer</button><a href="<c:url value='/app/locations'/>">Annuler</a></div></form></main><jsp:include page="/WEB-INF/vues/fragments/footer.jsp"/>

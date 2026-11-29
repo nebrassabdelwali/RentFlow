@@ -1,0 +1,26 @@
+﻿$ErrorActionPreference = 'Stop'
+$mysqlCommand = Get-Command mysql -ErrorAction Stop
+$migrations = @(
+    (Join-Path $PSScriptRoot 'migrations\001_chat_contracts_notifications.sql'),
+    (Join-Path $PSScriptRoot 'migrations\002_vehicle_photos_and_demo_cars.sql'),
+    (Join-Path $PSScriptRoot 'migrations\003_business_features_foundation.sql'),
+    (Join-Path $PSScriptRoot 'migrations\004_real_vehicle_photos.sql'),
+    (Join-Path $PSScriptRoot 'migrations\005_invoice_location_unique.sql'),
+    (Join-Path $PSScriptRoot 'migrations\006_local_vehicle_photos.sql')
+)
+foreach ($file in $migrations) {
+    if (-not (Test-Path -LiteralPath $file)) { throw "Migration introuvable : $file" }
+}
+Write-Host 'RentFlow PRO : migrations additives (chat, flotte, factures, liste d’attente, devises et médias). Aucune table existante n’est supprimée.' -ForegroundColor Cyan
+Push-Location $PSScriptRoot
+try {
+    foreach ($file in $migrations) {
+        $relative = 'migrations/' + [IO.Path]::GetFileName($file)
+        Write-Host "Application : $relative" -ForegroundColor Yellow
+        $mysqlExe = $mysqlCommand.Source
+        $nativeCommand = '"' + $mysqlExe + '" --default-character-set=utf8mb4 -u root -p rentflow < "' + $file + '"'
+        & $env:ComSpec /d /c $nativeCommand
+        if ($LASTEXITCODE -ne 0) { throw "Échec de la migration $relative (code $LASTEXITCODE)." }
+    }
+} finally { Pop-Location }
+Write-Host 'Migrations terminées. Vérifiez les tables ajoutées dans rentflow.' -ForegroundColor Green

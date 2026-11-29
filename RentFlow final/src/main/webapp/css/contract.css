@@ -1,0 +1,197 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 16px;
+    background: #f1f5f9;
+    color: #172033;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.contract-paper {
+    width: 100%;
+    max-width: 760px;
+    margin: 30px auto;
+    padding: 42px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+}
+
+.contract-paper header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.contract-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.contract-paper header b,
+.contract-paper header small {
+    display: block;
+}
+
+.contract-paper header b {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.contract-paper header small {
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.contract-paper h1 {
+    margin: 32px 0 10px;
+    font-size: 28px;
+}
+
+.contract-intro {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.contract-paper section {
+    margin-top: 28px;
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.contract-paper section h2 {
+    margin: 0 0 20px;
+    font-size: 17px;
+}
+
+.contract-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.contract-grid small,
+.contract-grid b {
+    display: block;
+}
+
+.contract-grid small {
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.contract-grid b {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.rf-sign-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.rf-sign-form > label:not(.rf-consent) {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.rf-sign-form input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d6dfeb;
+    border-radius: 9px;
+    font: inherit;
+}
+
+.rf-sign-form input[type="text"]:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+.rf-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.6;
+    font-size: 12px;
+}
+
+.rf-consent input {
+    margin-top: 4px;
+}
+
+.rf-sign-form button {
+    padding: 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.rf-sign-form button:hover {
+    background: #1d4ed8;
+}
+
+.rf-signed {
+    margin-top: 24px;
+    padding: 18px;
+    background: #eaf8ef;
+    border: 1px solid #b7e6c6;
+    border-radius: 10px;
+    color: #166534;
+}
+
+.rf-signed p {
+    margin: 8px 0;
+}
+
+.rf-signed small {
+    font-size: 11px;
+}
+
+.contract-note {
+    margin-top: 28px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .contract-paper {
+        margin: 0 auto;
+        padding: 24px 18px;
+    }
+
+    .contract-paper h1 {
+        font-size: 23px;
+    }
+
+    .contract-grid {
+        grid-template-columns: 1fr;
+    }
+}
