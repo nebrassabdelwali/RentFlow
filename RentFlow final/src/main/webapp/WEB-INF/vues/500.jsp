@@ -1,0 +1,2 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Erreur serveur | RentFlow</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"></head><body><main class="container"><h1>Erreur serveur</h1><p>Une erreur interne est survenue. Réessayez plus tard ou contactez l'administrateur.</p><a href="${pageContext.request.contextPath}/app/login">Retour</a></main></body></html>

@@ -1,0 +1,29 @@
+/* Cartes statistiques et grille du catalogue véhicules. */
+.stats-grid {
+  display: grid; gap: var(--esp-3); margin-bottom: var(--esp-4);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.stat-card {
+  background: var(--c-surface); border-radius: var(--rayon); box-shadow: var(--ombre);
+  padding: var(--esp-3) var(--esp-4); border-top: 4px solid var(--c-accent);
+}
+.stat-card__label { color: var(--c-texte-doux); font-size: .9rem; margin: 0; }
+.stat-card__value { font-size: 1.9rem; font-weight: 700; margin: .25rem 0 0; }
+.stat-card--succes { border-top-color: #16a34a; }
+.stat-card--alerte { border-top-color: #d97706; }
+
+/* Catalogue client */
+.vehicle-grid {
+  display: grid; gap: var(--esp-3);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.vehicle-card {
+  background: var(--c-surface); border-radius: var(--rayon); box-shadow: var(--ombre);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.vehicle-card__image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--c-neutre-fond); display: block; }
+.vehicle-card__body { padding: var(--esp-3); display: flex; flex-direction: column; gap: var(--esp-2); flex: 1; }
+.vehicle-card__titre { margin: 0; font-size: 1.1rem; }
+.vehicle-card__meta { color: var(--c-texte-doux); font-size: .9rem; margin: 0; }
+.vehicle-card__prix { font-size: 1.2rem; font-weight: 700; color: var(--c-accent-fonce); margin: 0; }
+.vehicle-card .btn { margin-top: auto; }

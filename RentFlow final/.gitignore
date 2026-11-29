@@ -1,0 +1,20 @@
+# Configuration locale contenant les secrets
+src/main/webapp/META-INF/context.xml
+
+# Fichiers générés
+bin/
+build/
+target/
+*.class
+*.war
+
+# Caches IDE (les fichiers Eclipse du projet sont conservés)
+.metadata/
+.idea/
+*.iml
+
+# Journaux et fichiers système
+*.log
+logs/
+.DS_Store
+Thumbs.db
